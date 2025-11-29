@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш Класс — 2024</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ------------------------------------ */
+        /* 1. ОБЩИЕ СТИЛИ (Apple-style reset) */
+        /* ------------------------------------ */
+
+        :root {
+            --primary-color: #007aff; /* Apple Blue для акцентов */
+            --text-color: #1d1d1f; /* Почти черный текст */
+            --light-grey: #f5f5f7; /* Очень светлый серый фон (как на Apple.com) */
+            --dark-grey: #424245; /* "Космический" серый для футера/деталей */
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif; /* Чистый, современный шрифт */
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: white; /* Основной фон - чистый белый */
+            -webkit-font-smoothing: antialiased; /* Улучшенное сглаживание шрифтов */
+        }
+
+        /* Общий контейнер для центрирования контента */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Секции */
+        .content-section {
+            padding: 80px 0; /* Большие отступы, как в Apple */
+        }
+
+        .grey-bg {
+            background-color: var(--light-grey); /* Контраст серый/белый */
+        }
+
+        /* Заголовки (Типографика как в Apple) */
+        h1 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* Ссылки */
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--dark-grey);
+        }
+
+        /* ------------------------------------ */
+        /* 2. HEADER & НАВИГАЦИЯ */
+        /* ------------------------------------ */
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95); /* Полупрозрачный белый */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e8e8ed;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--dark-grey);
+        }
+
+        header ul {
+            list-style: none;
+            display: flex;
+        }
+
+        header ul li {
+            margin-left: 30px;
+        }
+
+        header ul li a {
+            color: var(--text-color);
+            font-weight: 400;
+            font-size: 14px;
+            padding: 5px 0;
+            transition: opacity 0.3s;
+        }
+
+        header ul li a:hover {
+            opacity: 0.6;
+        }
+
+        /* ------------------------------------ */
+        /* 3. HERO СЕКЦИЯ */
+        /* ------------------------------------ */
+
+        .hero-section {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background-color: white;
+        }
+
+        .hero-section .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-section p {
+            font-size: 20px;
+            color: var(--dark-grey);
+            margin-bottom: 40px;
+        }
+
+        /* Кнопка "Призыв к действию" (CTA) */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 999px; /* Скругленная как у Apple */
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #005bb5;
+        }
+
+        /* ------------------------------------ */
+        /* 4. РАЗДЕЛЫ/ФУНКЦИИ (О нас) */
+        /* ------------------------------------ */
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-card {
+            padding: 30px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Легкая тень */
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--dark-grey);
+        }
+
+        /* ------------------------------------ */
+        /* 5. УЧИТЕЛЯ */
+        /* ------------------------------------ */
+
+        .teacher-card-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap; /* Для адаптивности */
+        }
+
+        .teacher-card {
+            text-align: center;
+            max-width: 250px;
+        }
+
+        .teacher-photo {
+            width: 150px;
+            height: 150px;
+            background-color: var(--light-grey);
+            border-radius: 50%; /* Круглое фото */
+            margin: 0 auto 15px;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid #e8e8ed;
+        }
+
+        .teacher-card .role {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        /* ------------------------------------ */
+        /* 6. ФОТОАРХИВ (Галерея) */
+        /* ------------------------------------ */
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        /* ------------------------------------ */
+        /* 7. FOOTER */
+        /* ------------------------------------ */
+
+        footer {
+            background-color: var(--dark-grey);
+            color: #bdbdbd;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        /* ------------------------------------ */
+        /* 8. АДАПТИВНОСТЬ (Для мобильных) */
+        /* ------------------------------------ */
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+            h2 {
+                font-size: 28px;
+            }
+
+            header nav {
+                flex-direction: column;
+            }
+            header ul {
+                margin-top: 10px;
+            }
+            header ul li {
+                margin: 0 10px;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">Класс **10-А**</div>
+            <ul>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#teachers">Учителя</a></li>
+                <li><a href="#gallery">Фотоархив</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <h1>**Мы — 10-А.**<br>Наше время.</h1>
+                <p>Сообщество, которое вдохновляет и меняет будущее. Чистота стиля, глубина мысли.</p>
+                <a href="#about" class="cta-button">Узнать больше</a>
+            </div>
+        </section>
+
+        <section id="about" class="content-section grey-bg">
+            <div class="container">
+                <h2>Наши **Принципы**</h2>
+                <div class="grid-3">
+                    <div class="feature-card">
+                        <h3>Инновации</h3>
+                        <p>Мы всегда ищем новые подходы к обучению и решению задач. Открытость к переменам.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Сотрудничество</h3>
+                        <p>Успех класса — это результат совместной работы. Поддержка и взаимовыручка на первом месте.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Творчество</h3>
+                        <p>Каждая идея имеет право на жизнь. Мы ценим оригинальность и смелость в выражениях.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="teachers" class="content-section">
+            <div class="container">
+                <h2>Наши **Наставники**</h2>
+                <div class="teacher-card-container">
+                    <div class="teacher-card">
+                        <div class="teacher-photo" style="background-image: url('teacher1.jpg');"></div>
+                        <h3>Иванова Мария</h3>
+                        <p class="role">Классный руководитель</p>
+                    </div>
+                     <div class="teacher-card">
+                        <div class="teacher-photo" style="background-image: url('teacher2.jpg');"></div>
+                        <h3>Петров Алексей</h3>
+                        <p class="role">Учитель физики</p>
+                    </div>
+                    <div class="teacher-card">
+                        <div class="teacher-photo" style="background-image: url('teacher3.jpg');"></div>
+                        <h3>Сидорова Анна</h3>
+                        <p class="role">Учитель литературы</p>
+                    </div>
+                    </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="content-section grey-bg">
+            <div class="container">
+                <h2>**Фотоархив** Класса</h2>
+                <div class="photo-grid">
+                    <img src="photo1.jpg" alt="Фото из жизни класса 1" class="gallery-item">
+                    <img src="photo2.jpg" alt="Фото с мероприятия 2" class="gallery-item">
+                    <img src="photo3.jpg" alt="Общее фото 3" class="gallery-item">
+                    <img src="photo4.jpg" alt="Спортивный день 4" class="gallery-item">
+                    <img src="photo5.jpg" alt="Экскурсия 5" class="gallery-item">
+                    <img src="photo6.jpg" alt="Внеклассное занятие 6" class="gallery-item">
+                    </div>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <div class="container" style="text-align: center;">
+                <h2>Связь с **Нами**</h2>
+                <p style="font-size: 18px; color: var(--dark-grey);">
+                    По всем вопросам обращайтесь к классному руководителю: <br>
+                    **Иванова Мария:** <a href="mailto:ivanova.m@school.ru">ivanova.m@school.ru</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Класс 10-А. Создано с 🤍 и минимализмом.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Код для плавной прокрутки при нажатии на ссылки в меню
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // Исключаем прокрутку для ссылок, которые только для контактов (например, mailto:)
+                if (this.getAttribute('href').length > 1 && this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
